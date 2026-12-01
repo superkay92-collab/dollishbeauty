@@ -1,4 +1,4 @@
-/* Dollish Beauty editable website content. Use admin.html to edit and export updates. */
+/* Default content used until the published Sanity site content is available. */
 window.DOLLISH_CMS_DEFAULTS = {
   "brand": "Dollish Beauty",
   "tagline": "Every Look, Every Moment — Perfectly Dollish.",

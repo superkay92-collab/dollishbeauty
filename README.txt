@@ -28,11 +28,17 @@ NOTE
 The website uses external Unsplash image URLs as visual placeholders. Replace them before launch with licensed/owned brand imagery.
 
 
-CONTENT MANAGER (CMS-STYLE EDITOR)
-- Open admin.html to edit the homepage copy, brand links, service cards, portfolio images, and hair products.
-- Upload JPG/PNG images; the editor resizes them in your browser.
-- Save on this device stores a preview copy in this browser only.
-- Download website content file exports an updated cms-data.js. Replace the existing cms-data.js in your hosted website folder with the downloaded file, then upload/redeploy the updated website files.
-- Export backup (JSON) creates a content backup you can import later.
-- This is a static-site content editor, not a hosted multi-user database. It does not automatically sync edits across devices. For live editing from anywhere without redeploying, use a hosted CMS such as Wix CMS or connect a server-backed CMS.
+OWNER CONTENT EDITOR (SETUP REQUIRED)
+- A working browser editor is available at `admin.html`. It saves edits locally and can
+  download an updated `cms-data.js` file for publishing. This local mode is not shared
+  between devices or browsers.
+- The public site is hosted on GitHub Pages. GitHub Pages cannot securely store an owner password or provide protected server-side editing by itself.
+- The new `studio/` app uses Sanity Studio for authenticated content editing. Create/sign in to Sanity using the owner's Google account, and turn on Google's 2-Step Verification for that account. Do not put an owner password or API write token in website files.
+- Create a Sanity project with a public `production` dataset. The public website uses only the project ID and published marketing content to read from it; private client or payment information must not be stored there.
+- Copy `studio/.env.example` to `studio/.env` and put the Sanity project ID there as `SANITY_STUDIO_PROJECT_ID`. The project ID is public configuration, not a password. The `.env` file is ignored by Git.
+- From `studio/`, run `npm install` and `npm run deploy`. When prompted, use the Studio hostname `dollishbeauty-admin`; if Sanity says it is already taken, choose another unique name and update `studio/sanity.cli.ts` and `cms-config.js` to match.
+- Invite only the owner in Sanity Manage. Set `projectId` in `cms-config.js` to the same project ID, then publish the website changes to GitHub Pages.
+- The Studio editor controls homepage copy, contact details, service prices, portfolio captions, and product details. Image fields accept a path in the site (such as `assets/ama.jpg`) or a full image URL.
+- Initial website content is prefilled when the `dollishBeautySite` document is first created. Publish that document in the Studio for its content to appear on the public site. Future published edits appear on the site without a website rebuild.
+- The previous browser-only content editor has been removed. The CMS configuration and hosted Studio are not active until a Sanity project is created and configured.
 - Product cards are enquiries, not a live checkout. Connect an e-commerce/payment provider before taking payments online.

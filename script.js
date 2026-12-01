@@ -14,26 +14,14 @@ if (menuToggle && mainNav) {
   }));
 }
 
-document.getElementById('year').textContent = new Date().getFullYear();
+const year = document.getElementById('year');
+if (year) year.textContent = new Date().getFullYear();
 const dateInput = document.getElementById('date');
 if (dateInput) {
   const now = new Date();
   const localDate = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
   dateInput.min = localDate;
 }
-
-document.querySelectorAll('.service-link').forEach(link => {
-  link.addEventListener('click', () => {
-    const select = document.getElementById('service');
-    if (select) {
-      const requested = link.dataset.service;
-      if (requested === 'Makeup Artistry') select.value = 'Makeup Artistry';
-      if (requested === 'Hair Styling') select.value = 'Hair Styling';
-      if (requested === 'Ponytail Bundles & Frontal Laces') select.value = 'Ponytail Bundles & Frontal Laces';
-      if (requested === 'Bridal Styling') select.value = 'Bridal Styling';
-    }
-  });
-});
 
 document.querySelectorAll('.portfolio-filters button').forEach(button => {
   button.addEventListener('click', () => {
@@ -53,14 +41,6 @@ document.querySelectorAll('.studio-book-button').forEach(button => {
       details.focus();
       document.getElementById('book').scrollIntoView({ behavior: 'smooth' });
     }
-  });
-});
-
-document.querySelectorAll('.product-enquire').forEach(button => {
-  button.addEventListener('click', () => {
-    const product = button.dataset.product;
-    const message = `Hello Dollish Beauty! I'd like to enquire about ${product}. Please share the available options, prices and delivery details. Thank you.`;
-    window.open(`https://wa.me/233535889669?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
   });
 });
 
@@ -85,7 +65,9 @@ if (bookingForm) {
       'Please confirm availability and the GH₵100 reservation fee required to secure the booking. Thank you!'
     ].filter(Boolean).join('\n');
     document.getElementById('form-feedback').textContent = 'Opening WhatsApp with your enquiry. Please press Send in WhatsApp to submit it.';
-    window.open(`https://wa.me/233535889669?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
+    const activeContent = window.DOLLISH_CMS_ACTIVE || window.DOLLISH_CMS_DEFAULTS || {};
+    const whatsapp = (activeContent.whatsapp || '233535889669').replace(/\D/g, '');
+    window.open(`https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
   });
 }
 
@@ -108,55 +90,9 @@ function openLightbox(image) {
   lightboxClose.focus();
 }
 
-function toggleVideoSound(button) {
-  const video = button.closest('.studio-video-card').querySelector('video');
-  video.muted = !video.muted;
-  video.volume = 1;
-  const muted = video.muted;
-  button.setAttribute('aria-pressed', String(muted));
-  button.setAttribute('aria-label', muted ? 'Unmute video' : 'Mute video');
-  button.textContent = muted ? '🔇 Sound off — tap to unmute' : '🔊 Sound on — tap to mute';
-}
-
-document.querySelectorAll('.video-play-button').forEach(button => {
-  const video = button.closest('.studio-media-shell').querySelector('video');
-  button.addEventListener('click', async () => {
-    document.querySelectorAll('.studio-media-shell video').forEach(otherVideo => {
-      if (otherVideo !== video) otherVideo.pause();
-    });
-    if (video.paused) {
-      await video.play();
-    } else {
-      video.pause();
-    }
-  });
-  video.addEventListener('play', () => {
-    button.textContent = 'Ⅱ';
-    button.setAttribute('aria-label', 'Pause video');
-    button.classList.add('is-playing');
-  });
-  video.addEventListener('pause', () => {
-    button.textContent = '▶';
-    button.setAttribute('aria-label', 'Play video');
-    button.classList.remove('is-playing');
-  });
-  video.addEventListener('ended', () => {
-    button.textContent = '▶';
-    button.setAttribute('aria-label', 'Replay video');
-  });
-});
-
-document.querySelectorAll('.video-sound-button').forEach(button => {
-  const video = button.closest('.studio-video-card').querySelector('video');
-  video.muted = false;
-  video.volume = 1;
-
-  button.addEventListener('click', () => {
-    video.muted = !video.muted;
-    const muted = video.muted;
-    button.setAttribute('aria-pressed', String(muted));
-    button.setAttribute('aria-label', muted ? 'Unmute video' : 'Mute video');
-    button.textContent = muted ? '🔇 Sound off — tap to unmute' : '🔊 Sound on — tap to mute';
+document.querySelectorAll('.studio-media-shell video').forEach(video => {
+  video.addEventListener('error', () => {
+    console.error('Studio Glam video failed to load:', video.error);
   });
 });
 

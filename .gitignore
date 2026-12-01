@@ -1,1 +1,6 @@
 .venv/
+studio/.env
+studio/node_modules/
+studio/dist/
+studio/.sanity/
+studio/tsconfig.tsbuildinfo
